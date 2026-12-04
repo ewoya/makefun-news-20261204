@@ -316,7 +316,6 @@ def scene_india(x, y, w, h):
             sy = y + int(h * 0.28) + row * 13
             pen.rectangle([sx, sy, sx + 9, sy + 8], fill="#a99a76")
     text(x + int(w * 0.54), y + int(h * 0.12), "+50% SEATS", "sansb", 12, "#6b6046", track=0.6)
-    text(x + int(w * 0.54), y + int(h * 0.20), "ONE THIRD RESERVED", "sans", 8, "#6b6046", track=0.8)
 
 
 def scene_elnino(x, y, w, h):
@@ -362,7 +361,6 @@ def scene_eu(x, y, w, h):
         pen.rectangle([bx, base - bh, bx + 12, base], fill="#7f9bb5")
     pen.rectangle([x + int(w * 0.56) + 5 * 18, base - 6, x + int(w * 0.56) + 5 * 18 + 12, base], fill="#d1705c")
     pen.line([x + int(w * 0.56) - 4, base + 2, x + w - 8, base + 2], fill="#c9d6e2", width=1)
-    text(x + 10, y + 8, "BUDGET TALKS STALL", "sansb", 9, "#cfdae6", track=0.8)
 
 
 def scene_ebola(x, y, w, h):
@@ -476,15 +474,15 @@ CARDS = [
 ]
 
 BRIEFS = [
-    ("RUSSIA", "Moscow summons the British and French ambassadors over a call transcript London and Paris call fake."),
-    ("GERMANY", "EU governments back rules for failing clearing houses; the Commission accuses Meta over scam ads."),
+    ("RUSSIA", "Moscow summons the British and French ambassadors over a call transcript London and Paris dismiss as fake."),
+    ("GERMANY", "Berlin backs EU rules for failing clearing houses; the Commission accuses Meta over scam ads."),
     ("UNITED KINGDOM", "An amber rain warning covers South Wales; the Lords debate the Northern Ireland Troubles bill."),
     ("FRANCE", "UEFA orders Marseille to play behind closed doors after fan violence at the Levski Sofia match."),
     ("VATICAN", "A church watchdog reports about 24,000 abuse complaints from religious orders in 2025."),
     ("SWITZERLAND", "Police seek help naming a climber preserved in a glacier for more than 70 years."),
     ("FINLAND", "Youth unemployment climbs to 24.4%, among the highest rates in Europe."),
     ("CANADA", "Carney concedes Canada will miss its emissions target and turns to an investment-led plan."),
-    ("UNITED STATES", "Trump and Jeffries talk as a government shutdown looms after the midterms."),
+    ("WASHINGTON", "Trump and Jeffries talk as a government shutdown looms after the midterms."),
     ("MEXICO", "An El Nino storm floods Tijuana, closing streets under mud and water."),
     ("GUATEMALA", "Archaeologists find two royal Maya tombs, AD 300 to 400, at La Honradez."),
     ("HAITI", "Port-au-Prince's state university hospital reopens, two years after gangs shut it."),
@@ -501,11 +499,11 @@ BRIEFS = [
     ("AUSTRALIA", "La Caisse agrees to buy Edify Energy for $723m."),
     ("MALAYSIA", "Police widen the SPM exam-leak inquiry and move case files online."),
     ("CHINA", "Beijing clamps down on vulgar micro-dramas, a booming short-video genre."),
-    ("UNITED STATES", "Trump denies a report that he plans to dismiss Pentagon chief Hegseth."),
-    ("UNITED STATES", "A firing-squad execution of Nidal Hasan is rescheduled for Saturday at Fort Hood."),
+    ("PENTAGON", "Trump denies a report that he plans to dismiss Hegseth as defence secretary."),
+    ("TEXAS", "A firing-squad execution of Nidal Hasan is rescheduled for Saturday at Fort Hood."),
     ("SPACE", "A reported plan to merge SpaceX and Tesla faces shareholder and regulatory hurdles."),
-    ("SPORT", "Tiger Woods returns after 867 days and shoots a 77 at the Hero World Challenge."),
-    ("SPORT", "Haaland reaches another milestone as Manchester City beat Leeds 2-0."),
+    ("GOLF", "Tiger Woods returns after 867 days and shoots a 77 at the Hero World Challenge."),
+    ("FOOTBALL", "Haaland reaches another milestone as Manchester City beat Leeds 2-0."),
 ]
 
 SOURCES = ("Items reported on 4 December 2026 by Reuters, AP, AFP, BBC, The Guardian, Bloomberg, CNBC, "
@@ -534,17 +532,17 @@ lead_w = (CW - 2 * 16) // 3
 lead_y = 114
 for i, lead in enumerate(LEADS):
     lx = M + i * (lead_w + 16)
-    scene_at(lead["scene"], lx, lead_y, lead_w, 140)
-    text(lx, lead_y + 146, lead["kick"], "sansb", 7.4, RED, track=0.9)
-    hy = lead_y + 158
-    rows = wrap(lead["head"], "serifb", 21, lead_w)
+    scene_at(lead["scene"], lx, lead_y, lead_w, 132)
+    text(lx, lead_y + 138, lead["kick"], "sansb", 7.8, RED, track=0.9)
+    hy = lead_y + 150
+    rows = wrap(lead["head"], "serifb", 24, lead_w)
     if len(rows) > 2:
         raise SystemExit("lead headline too long: " + lead["head"])
-    y2 = lines(lx, hy, rows, "serifb", 21, INK, lead=23)
-    deck_rows = wrap(lead["deck"], "sans", 10.5, lead_w)
+    y2 = lines(lx, hy, rows, "serifb", 24, INK, lead=26)
+    deck_rows = wrap(lead["deck"], "sans", 11.2, lead_w)
     if len(deck_rows) > 4:
         raise SystemExit("lead deck too long: " + lead["deck"])
-    lines(lx, y2 + 5, deck_rows, "sans", 10.5, BODY, lead=12.4)
+    lines(lx, y2 + 4, deck_rows, "sans", 11.2, BODY, lead=13.2)
 
 # Section: pictures -------------------------------------------------------
 rule(M, 378, SIDE - M, INK, 1)
@@ -552,9 +550,9 @@ text(M, 383, "THE DAY IN PICTURES", "sansb", 9, INK, track=2.0)
 text(SIDE - M, 383, "EIGHT STORIES BEYOND THE FRONT LEADS", "sans", 8, GREY, anchor="ra", track=0.9)
 
 card_w = (CW - 3 * 13) // 4
-card_h_img = 76
+card_h_img = 70
 row1 = 398
-row2 = 559
+row2 = 556
 for idx, (scene, place, head, deck) in enumerate(CARDS):
     col = idx % 4
     row = idx // 4
@@ -562,18 +560,18 @@ for idx, (scene, place, head, deck) in enumerate(CARDS):
     cy = row1 if row == 0 else row2
     scene_at(scene, cx, cy, card_w, card_h_img)
     text(cx, cy + card_h_img + 4, place, "sansb", 7.2, RED, track=0.8)
-    hrows = wrap(head, "serifb", 13.5, card_w)
+    hrows = wrap(head, "serifb", 15.5, card_w)
     if len(hrows) > 2:
         raise SystemExit("card headline too long: " + head)
-    yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 13.5, INK, lead=14.8)
-    drows = wrap(deck, "sans", 9.4, card_w)
+    yy = lines(cx, cy + card_h_img + 14, hrows, "serifb", 15.5, INK, lead=17)
+    drows = wrap(deck, "sans", 10.2, card_w)
     if len(drows) > 3:
         raise SystemExit("card deck too long: " + deck)
-    lines(cx, yy + 3, drows, "sans", 9.4, BODY, lead=10.8)
+    lines(cx, yy + 2, drows, "sans", 10.2, BODY, lead=11.7)
 
 
 # Section: briefs ---------------------------------------------------------
-def brief(x, y, w, place, body, size=10.2):
+def brief(x, y, w, place, body, size=10.8):
     """Region label inline with the first line of a two-line brief."""
     f_reg = face("sansb", 8.3)
     f_txt = face("sans", size)
@@ -596,8 +594,8 @@ def brief(x, y, w, place, body, size=10.2):
         raise SystemExit(f"brief too long ({len(rows)} lines): {place} {body}")
     text(x, y + 1, tag, "sansb", 8.3, RED, track=0.6)
     for i, r in enumerate(rows):
-        text(x + (tag_w if i == 0 else 0), y + i * 11.2, r, "sans", size, BODY)
-    return y + len(rows) * 11.2
+        text(x + (tag_w if i == 0 else 0), y + i * 11.8, r, "sans", size, BODY)
+    return y + len(rows) * 11.8
 
 
 rule(M, 722, SIDE - M, INK, 1)
