@@ -500,7 +500,7 @@ BRIEFS = [
     ("MALAYSIA", "Police widen the SPM exam-leak inquiry and move case files online."),
     ("CHINA", "Beijing clamps down on vulgar micro-dramas, a booming short-video genre."),
     ("PENTAGON", "Trump denies a report that he plans to dismiss Hegseth as defence secretary."),
-    ("TEXAS", "A firing-squad execution of Nidal Hasan is rescheduled for Saturday at Fort Hood."),
+    ("UNITED STATES", "A firing-squad execution of Nidal Hasan is rescheduled for Saturday at Fort Hood."),
     ("SPACE", "A reported plan to merge SpaceX and Tesla faces shareholder and regulatory hurdles."),
     ("GOLF", "Tiger Woods returns after 867 days and shoots a 77 at the Hero World Challenge."),
     ("FOOTBALL", "Haaland reaches another milestone as Manchester City beat Leeds 2-0."),
@@ -532,17 +532,17 @@ lead_w = (CW - 2 * 16) // 3
 lead_y = 114
 for i, lead in enumerate(LEADS):
     lx = M + i * (lead_w + 16)
-    scene_at(lead["scene"], lx, lead_y, lead_w, 132)
-    text(lx, lead_y + 138, lead["kick"], "sansb", 7.8, RED, track=0.9)
-    hy = lead_y + 150
-    rows = wrap(lead["head"], "serifb", 24, lead_w)
+    scene_at(lead["scene"], lx, lead_y, lead_w, 140)
+    text(lx, lead_y + 146, lead["kick"], "sansb", 7.4, RED, track=0.9)
+    hy = lead_y + 158
+    rows = wrap(lead["head"], "serifb", 21, lead_w)
     if len(rows) > 2:
         raise SystemExit("lead headline too long: " + lead["head"])
-    y2 = lines(lx, hy, rows, "serifb", 24, INK, lead=26)
-    deck_rows = wrap(lead["deck"], "sans", 11.2, lead_w)
+    y2 = lines(lx, hy, rows, "serifb", 21, INK, lead=23)
+    deck_rows = wrap(lead["deck"], "sans", 10.5, lead_w)
     if len(deck_rows) > 4:
         raise SystemExit("lead deck too long: " + lead["deck"])
-    lines(lx, y2 + 4, deck_rows, "sans", 11.2, BODY, lead=13.2)
+    lines(lx, y2 + 5, deck_rows, "sans", 10.5, BODY, lead=12.4)
 
 # Section: pictures -------------------------------------------------------
 rule(M, 378, SIDE - M, INK, 1)
@@ -550,9 +550,9 @@ text(M, 383, "THE DAY IN PICTURES", "sansb", 9, INK, track=2.0)
 text(SIDE - M, 383, "EIGHT STORIES BEYOND THE FRONT LEADS", "sans", 8, GREY, anchor="ra", track=0.9)
 
 card_w = (CW - 3 * 13) // 4
-card_h_img = 70
+card_h_img = 76
 row1 = 398
-row2 = 556
+row2 = 559
 for idx, (scene, place, head, deck) in enumerate(CARDS):
     col = idx % 4
     row = idx // 4
@@ -560,18 +560,18 @@ for idx, (scene, place, head, deck) in enumerate(CARDS):
     cy = row1 if row == 0 else row2
     scene_at(scene, cx, cy, card_w, card_h_img)
     text(cx, cy + card_h_img + 4, place, "sansb", 7.2, RED, track=0.8)
-    hrows = wrap(head, "serifb", 15.5, card_w)
+    hrows = wrap(head, "serifb", 13.5, card_w)
     if len(hrows) > 2:
         raise SystemExit("card headline too long: " + head)
-    yy = lines(cx, cy + card_h_img + 14, hrows, "serifb", 15.5, INK, lead=17)
-    drows = wrap(deck, "sans", 10.2, card_w)
+    yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 13.5, INK, lead=14.8)
+    drows = wrap(deck, "sans", 9.4, card_w)
     if len(drows) > 3:
         raise SystemExit("card deck too long: " + deck)
-    lines(cx, yy + 2, drows, "sans", 10.2, BODY, lead=11.7)
+    lines(cx, yy + 3, drows, "sans", 9.4, BODY, lead=10.8)
 
 
 # Section: briefs ---------------------------------------------------------
-def brief(x, y, w, place, body, size=10.8):
+def brief(x, y, w, place, body, size=10.2):
     """Region label inline with the first line of a two-line brief."""
     f_reg = face("sansb", 8.3)
     f_txt = face("sans", size)
@@ -594,8 +594,8 @@ def brief(x, y, w, place, body, size=10.8):
         raise SystemExit(f"brief too long ({len(rows)} lines): {place} {body}")
     text(x, y + 1, tag, "sansb", 8.3, RED, track=0.6)
     for i, r in enumerate(rows):
-        text(x + (tag_w if i == 0 else 0), y + i * 11.8, r, "sans", size, BODY)
-    return y + len(rows) * 11.8
+        text(x + (tag_w if i == 0 else 0), y + i * 11.2, r, "sans", size, INK)
+    return y + len(rows) * 11.2
 
 
 rule(M, 722, SIDE - M, INK, 1)
