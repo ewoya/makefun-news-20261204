@@ -434,15 +434,15 @@ LEADS = [
         "scene": scene_kyiv,
         "kick": "UKRAINE  ·  WAR  ·  DIPLOMACY",
         "head": "Kyiv mourns after a third day of Russian strikes",
-        "deck": "4 December is a day of mourning in the capital after drones and missiles hit a shopping "
-                "centre in Obolon and districts across the region. City crews are still clearing debris.",
+        "deck": "Mourning in the capital after drones and missiles hit a shopping centre in Obolon; "
+                "crews are still clearing debris.",
     },
     {
         "scene": scene_bitcoin,
         "kick": "MARKETS  ·  TECHNOLOGY",
         "head": "Bitcoin at a two-year low on a quantum warning",
-        "deck": "$190bn left crypto and $2.2bn of positions were liquidated after US agencies urged a faster "
-                "shift to post-quantum cryptography.",
+        "deck": "$190bn left crypto and $2.2bn of positions were liquidated after US agencies urged a "
+                "faster shift to post-quantum cryptography.",
     },
 ]
 
@@ -559,8 +559,8 @@ text(M, 36, "Friday 4 December 2026", "serifb", 56, INK)
 _stories = len(LEADS) + len(CARDS) + len(BRIEFS)
 _dates = len({c[1] for c in CARDS} | {b[0] for b in BRIEFS})
 stack_x = SIDE - M
-text(stack_x, 40, f"{_stories} STORIES", "sansb", 22, RED, anchor="ra", track=0.6)
-text(stack_x, 68, f"{len(_REGIONS)} REGIONS  ·  NUMBERED 1 TO {_stories}",
+text(stack_x, 40, "NUMBERED", "sansb", 22, RED, anchor="ra", track=0.6)
+text(stack_x, 68, f"1 TO {_stories}  ·  {len(_REGIONS)} REGIONS  ·  {_dates} DATELINES",
      "sans", 9, GREY, anchor="ra", track=0.9)
 
 rule(M, 104, SIDE - M, INK, 1)
@@ -570,31 +570,45 @@ census = (f"{_stories} STORIES  ·  {_dates} DATELINES  ·  "
           + "  ·  NUMBERED 1 TO " + str(_stories))
 text(M, 116, census, "sans", 9.2, BODY, track=0.5)
 
-# Leads: three, each with a picture and a headline a reader can see from across a room.
-lead_w = (CW - 2 * 18) // 3
+# Leads: one hero, two secondary. The page needs a first landing point.
+hero_w = int(CW * 0.62)
+side_x = M + hero_w + 20
+side_w = SIDE - M - side_x
 lead_y = 136
-for i, lead in enumerate(LEADS):
-    lx = M + i * (lead_w + 18)
-    scene_at(lead["scene"], lx, lead_y, lead_w, 132)
-    text(lx, lead_y + 140, f"{i + 1:02d}  " + lead["kick"], "sansb", 8, RED, track=0.9)
-    hy = lead_y + 152
-    rows = wrap(lead["head"], "serifb", 25, lead_w)
-    if len(rows) > 2:
-        raise SystemExit("lead headline too long: " + lead["head"])
-    y2 = lines(lx, hy, rows, "serifb", 25, INK, lead=27)
-    deck_rows = wrap(lead["deck"], "sans", 10.8, lead_w)
-    if len(deck_rows) > 3:
-        raise SystemExit("lead deck too long: " + lead["deck"])
-    lines(lx, y2 + 3, deck_rows, "sans", 10.8, BODY, lead=12.8)
+
+hero = LEADS[0]
+scene_at(hero["scene"], M, lead_y, hero_w, 178)
+text(M, lead_y + 186, f"01  " + hero["kick"], "sansb", 8.4, RED, track=0.9)
+hrows = wrap(hero["head"], "serifb", 31, hero_w)
+if len(hrows) > 2:
+    raise SystemExit("hero headline too long: " + hero["head"])
+hy = lines(M, lead_y + 200, hrows, "serifb", 31, INK, lead=34)
+drows = wrap(hero["deck"], "sans", 11.4, hero_w)
+if len(drows) > 2:
+    raise SystemExit("hero deck too long: " + hero["deck"])
+lines(M, hy + 4, drows, "sans", 11.4, BODY, lead=13.4)
+
+for n, lead in enumerate(LEADS[1:], start=2):
+    ly = lead_y + (n - 2) * 152
+    scene_at(lead["scene"], side_x, ly, side_w, 70)
+    text(side_x, ly + 78, f"{n:02d}  " + lead["kick"], "sansb", 7.4, RED, track=0.8)
+    srows = wrap(lead["head"], "serifb", 15, side_w)
+    if len(srows) > 3:
+        raise SystemExit("secondary headline too long: " + lead["head"])
+    sy = lines(side_x, ly + 88, srows, "serifb", 15, INK, lead=16.4)
+    ddrows = wrap(lead["deck"], "sans", 9.6, side_w)
+    if len(ddrows) > 2:
+        raise SystemExit("secondary deck too long: " + lead["deck"])
+    lines(side_x, sy + 2, ddrows, "sans", 9.6, BODY, lead=11.0)
 
 # Section: pictures
-rule(M, 396, SIDE - M, INK, 1)
-text(M, 402, "THE DAY IN PICTURES", "sansb", 9.5, INK, track=2.0)
-text(SIDE - M, 402, "STORIES 04 TO 11", "sans", 8.2, GREY, anchor="ra", track=0.9)
+rule(M, 440, SIDE - M, INK, 1)
+text(M, 446, "THE DAY IN PICTURES", "sansb", 9.5, INK, track=2.0)
+text(SIDE - M, 446, "STORIES 04 TO 11", "sans", 8.2, GREY, anchor="ra", track=0.9)
 
 card_w = (CW - 3 * 14) // 4
 card_h_img = 72
-row1, row2 = 416, 574
+row1, row2 = 458, 604
 for idx, (scene, place, head, deck) in enumerate(CARDS):
     col = idx % 4
     row = idx // 4
@@ -606,6 +620,7 @@ for idx, (scene, place, head, deck) in enumerate(CARDS):
     if len(hrows) > 2:
         raise SystemExit("card headline too long: " + head)
     yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 16, INK, lead=17.4)
+    yy = cy + card_h_img + 15 + 2 * 17.4
     drows = wrap(deck, "sans", 10.4, card_w)
     if len(drows) > 2:
         raise SystemExit("card deck too long: " + deck)
@@ -624,20 +639,20 @@ def brief(x, y, w, place, body, number):
     text(x + tag_w, y - 0.6, body, "sans", 10.6, INK)
 
 
-rule(M, 726, SIDE - M, INK, 1)
-text(M, 732, "THE WORLD IN BRIEF", "sansb", 9.5, INK, track=2.0)
-text(SIDE - M, 732, "STORIES 12 TO 41, ONE LINE EACH", "sans", 8.2, GREY, anchor="ra", track=0.9)
+rule(M, 748, SIDE - M, INK, 1)
+text(M, 754, "THE WORLD IN BRIEF", "sansb", 9.5, INK, track=2.0)
+text(SIDE - M, 754, "STORIES 12 TO 41, ONE LINE EACH", "sans", 8.2, GREY, anchor="ra", track=0.9)
 
 per_col = 15
 col_w = (CW - 26) // 2
-top = 750
+top = 770
 for idx, (place, body) in enumerate(BRIEFS):
     col = idx // per_col
     row = idx % per_col
     bx = M + col * (col_w + 26)
-    by = top + row * 16.4
+    by = top + row * 14.6
     if idx and idx % per_col == 0:
-        pen.line([bx - 13, top - 6, bx - 13, top + per_col * 16.4 - 12], fill=RULE, width=1)
+        pen.line([bx - 13, top - 6, bx - 13, top + per_col * 14.6 - 10], fill=RULE, width=1)
     brief(bx, by, col_w, place, body, number=idx + 12)
 
 # Footer
