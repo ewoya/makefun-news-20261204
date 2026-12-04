@@ -269,7 +269,7 @@ def scene_knesset(x, y, w, h):
     pen.rectangle([bx2 + 6, by2 - 6, bx2 + 40, by2 + 2], fill="#6f6653")
     pen.rectangle([bx2 + 16, by2 - 26, bx2 + 30, by2 - 6], fill="#f4f1e6")
     pen.line([bx2 + 18, by2 - 16, bx2 + 28, by2 - 16], fill="#22509b", width=1)
-    text(x + 10, y + 8, "COALITION TALKS", "sansb", 9, "#6b5b34", track=0.9)
+    text(x + 10, y + 8, "SUNDAY DEADLINE", "sansb", 9, "#6b5b34", track=0.9)
 
 
 def scene_capitol(x, y, w, h):
@@ -294,7 +294,7 @@ def scene_capitol(x, y, w, h):
     pen.line([x + int(w * 0.66), y + int(h * 0.78), x + int(w * 0.86), y + int(h * 0.60)], fill="#7a5c33", width=5)
     pen.polygon([(x + int(w * 0.80), y + int(h * 0.52)), (x + int(w * 0.92), y + int(h * 0.60)),
                  (x + int(w * 0.86), y + int(h * 0.68)), (x + int(w * 0.74), y + int(h * 0.60))], fill="#8d6b3d")
-    text(x + 10, y + 8, "SENATE HEARING", "sansb", 9, "#4a5a58", track=0.9)
+    text(x + 10, y + 8, "CHIP EXPORTS", "sansb", 9, "#4a5a58", track=0.9)
 
 
 def scene_india(x, y, w, h):
@@ -315,7 +315,8 @@ def scene_india(x, y, w, h):
             sx = x + int(w * 0.56) + col * 15
             sy = y + int(h * 0.28) + row * 13
             pen.rectangle([sx, sy, sx + 9, sy + 8], fill="#a99a76")
-    text(x + int(w * 0.54), y + int(h * 0.12), "+50% SEATS", "sansb", 12, "#6b6046", track=0.6)
+    text(x + int(w * 0.52), y + int(h * 0.12), "132ND", "sansb", 11, "#6b6046", track=0.6)
+    text(x + int(w * 0.52), y + int(h * 0.12) + 13, "AMENDMENT", "sansb", 8.4, "#6b6046", track=0.5)
 
 
 def scene_elnino(x, y, w, h):
@@ -342,7 +343,7 @@ def scene_elnino(x, y, w, h):
     pen.rounded_rectangle([tx, ty, tx + 10, ty + 74], radius=5, fill="#f4efe1")
     pen.rectangle([tx + 3, ty + 16, tx + 7, ty + 70], fill="#b8503a")
     pen.ellipse([tx - 5, ty + 62, tx + 15, ty + 82], fill="#b8503a")
-    text(x + int(w * 0.50), y + int(h * 0.12), "STRONGEST ON RECORD", "sansb", 8.4, "#8a5a1f", track=0.7)
+    text(x + int(w * 0.50), y + int(h * 0.12), "THIRD YEAR RUNNING", "sansb", 8.4, "#8a5a1f", track=0.7)
 
 
 def scene_eu(x, y, w, h):
@@ -382,7 +383,7 @@ def scene_ebola(x, y, w, h):
                   vx + int((vr + 10) * math.cos(a)), vy + int((vr + 10) * math.sin(a))], fill="#6d3a2f", width=2)
     pen.ellipse([vx - vr, vy - vr, vx + vr, vy + vr], fill="#8f4a39")
     pen.ellipse([vx - 12, vy - 8, vx + 4, vy + 8], fill="#c98b6d")
-    text(x + 10, y + 8, "EBOLA RISK", "sansb", 9, "#7a3c2b", track=0.9)
+    text(x + 10, y + 8, "OUTBREAK ZONE", "sansb", 9, "#7a3c2b", track=0.9)
 
 
 def scene_jets(x, y, w, h):
@@ -401,7 +402,7 @@ def scene_jets(x, y, w, h):
     for r in (16, 28, 40):
         pen.arc([rx - r, ry - r, rx + r, ry + r], 180, 360, fill="#7f9aa0")
     pen.line([rx, ry, rx, ry - 40], fill="#7f9aa0", width=1)
-    text(x + 10, y + 8, "AIR PATROLS", "sansb", 9, "#2d4b57", track=0.9)
+    text(x + 10, y + 8, "EAST CHINA SEA", "sansb", 9, "#2d4b57", track=0.9)
 
 
 def _star(cx, cy, r, fill):
@@ -422,88 +423,109 @@ def _mix(a, b, t):
 
 # ---------------------------------------------------------------- content ---
 
-LEADS = [
+HERO = {
+    "scene": scene_kyiv,
+    "place": "UKRAINE",
+    "kick": "UKRAINE  ·  WAR",
+    "head": "Kyiv mourns after a third night of drones and missiles",
+    "deck": "4 December is a day of mourning in the capital: a shopping centre in Obolon and districts "
+            "across the region were hit before dawn, at least 13 people were killed and crews are still "
+            "clearing debris. Interceptor stocks are short across the country as winter sets in.",
+    "why": "Short interceptors leave cities exposed for the coldest three months of the war.",
+    "status": "CONFIRMED",
+    "src": "BBC  ·  REUTERS  ·  AP",
+}
+
+CARDS = [
     {
-        "scene": scene_hormuz,
-        "kick": "MIDDLE EAST  ·  ENERGY  ·  WAR",
-        "head": "Iran hits ships in Hormuz; US turns back 163 vessels",
-        "deck": "Fighting at the strait is the heaviest since summer. Tehran threatens Gulf energy sites; "
-                "traders weigh the attacks against rising supply, and oil slips.",
+        "scene": scene_hormuz, "place": "MIDDLE EAST", "num": "02",
+        "head": "Iran strikes ships in Hormuz; the US turns back 163 vessels",
+        "why": "A fifth of seaborne oil sits behind one narrow strait.",
+        "status": "CONFIRMED", "src": "AJ  ·  REUTERS",
     },
     {
-        "scene": scene_kyiv,
-        "kick": "UKRAINE  ·  WAR  ·  DIPLOMACY",
-        "head": "Kyiv mourns after a third day of Russian strikes",
-        "deck": "4 December is a day of mourning in the capital after drones and missiles hit a shopping "
-                "centre in Obolon and districts across the region. City crews are still clearing debris.",
+        "scene": scene_gaza, "place": "PALESTINE", "num": "03",
+        "head": "Rain floods Gaza's camps as the UN pleads for access",
+        "why": "1.4m displaced; a 500-strong UN force is due in two months.",
+        "status": "OFFICIAL", "src": "UN  ·  AFP",
     },
     {
-        "scene": scene_bitcoin,
-        "kick": "MARKETS  ·  TECHNOLOGY",
-        "head": "Bitcoin at a two-year low on a quantum warning",
-        "deck": "$190bn left crypto and $2.2bn of positions were liquidated after US agencies urged a faster "
-                "shift to post-quantum cryptography.",
+        "scene": scene_knesset, "place": "ISRAEL", "num": "04",
+        "head": "Eisenkot has until Sunday to present a coalition",
+        "why": "The ex-general is set to replace Netanyahu; Orthodox enlistment is the sticking point.",
+        "status": "TODAY", "src": "HAARETZ  ·  TOI",
+    },
+    {
+        "scene": scene_capitol, "place": "UNITED STATES", "num": "05",
+        "head": "Huang grilled in the Senate over chips sold to China",
+        "why": "Nvidia's chief admitted diversions; Justice has subpoenaed the firm.",
+        "status": "OFFICIAL", "src": "REUTERS  ·  CNBC",
+    },
+    {
+        "scene": scene_india, "place": "INDIA", "num": "06",
+        "head": "Parliament votes to enlarge the Lok Sabha by half",
+        "why": "The 132nd amendment reserves a third of the seats for women.",
+        "status": "OFFICIAL", "src": "PTI  ·  XINHUA",
+    },
+    {
+        "scene": scene_elnino, "place": "CLIMATE", "num": "07",
+        "head": "The strongest El Nino on record peaks this month",
+        "why": "The WMO says it runs into 2027; 2026 is among the hottest years measured.",
+        "status": "OFFICIAL", "src": "WMO  ·  GUARDIAN",
+    },
+    {
+        "scene": scene_ebola, "place": "DR CONGO  ·  HEALTH", "num": "08",
+        "head": "Ebola could reach 11 countries, new models warn",
+        "why": "Fragile neighbours such as Burundi are judged most exposed.",
+        "status": "CLAIM", "src": "NATURE  ·  AFP",
+    },
+    {
+        "scene": scene_jets, "place": "CHINA  ·  JAPAN", "num": "09",
+        "head": "Beijing cites 'provocations' for its air patrols",
+        "why": "Tokyo says it will stay alert as the island row sharpens.",
+        "status": "CLAIM", "src": "XINHUA  ·  NHK",
     },
 ]
 
-CARDS = [
-    (scene_gaza, "PALESTINE",
-     "Rain floods Gaza's camps as the UN pleads for access",
-     "1.4m displaced; a 500-strong UN force is due within two months."),
-    (scene_knesset, "ISRAEL",
-     "Eisenkot has until Sunday to present a coalition",
-     "The ex-general is set to replace Netanyahu; Orthodox enlistment is the sticking point."),
-    (scene_capitol, "UNITED STATES",
-     "Huang grilled in the Senate over chips sent to China",
-     "Nvidia's chief admitted diversions; the Justice Department has subpoenaed the firm."),
-    (scene_india, "INDIA",
-     "Parliament votes to enlarge the Lok Sabha by half",
-     "The 132nd amendment also reserves a third of the seats for women."),
-    (scene_elnino, "CLIMATE",
-     "The strongest El Nino on record peaks this month",
-     "The WMO says it runs into 2027; 2026 is among the hottest years measured."),
-    (scene_eu, "EUROPEAN UNION",
-     "EU leaders fail to bridge the 2028-34 budget",
-     "Talks stalled in Brussels; ministers agreed tighter visa screening for Russians."),
-    (scene_ebola, "DR CONGO  ·  HEALTH",
-     "Ebola outbreak could reach 11 countries, models warn",
-     "Nature Health puts fragile neighbours such as Burundi most at risk."),
-    (scene_jets, "CHINA  ·  JAPAN",
-     "Beijing cites 'provocations' for its air patrols",
-     "Tokyo says it will stay alert as the row over the islands sharpens."),
+NUMBERS = [
+    ("13+", "KILLED IN KYIV", "01"),
+    ("163", "SHIPS TURNED BACK", "02"),
+    ("1.4M", "DISPLACED IN GAZA", "03"),
+    ("11", "EBOLA COUNTRIES", "08"),
+    ("$190BN", "LEFT CRYPTO", "10"),
+    ("41\u00b0C", "SYDNEY PEAK", "17"),
+]
+
+NOT_TODAY = [
+    ("Spain's budget vote", "29 Nov"),
+    ("Nepal quake toll declared", "3 Dec"),
+    ("COP31 closes in Antalya", "3 Dec"),
+    ("Australia holds rates", "2 Dec"),
+    ("Bolton sentencing", "3 Dec"),
+    ("India census first results", "2 Dec"),
 ]
 
 BRIEFS = [
-    ("RUSSIA", "Moscow summons British and French envoys over a call transcript Paris calls fake."),
-    ("GERMANY", "Berlin backs EU rules for failing clearing houses; Brussels sues Meta over scams."),
+    ("MARKETS", "$190bn leaves crypto as bitcoin hits a two-year low on a quantum warning."),
+    ("RUSSIA", "Moscow summons British and French envoys over a transcript Paris calls fake."),
+    ("GERMANY", "Berlin backs EU rules for failing clearing houses; Brussels sues Meta."),
     ("UNITED KINGDOM", "Amber rain warning for South Wales; peers debate the Troubles bill."),
     ("FRANCE", "UEFA orders Marseille behind closed doors after fan violence."),
-    ("VATICAN", "Watchdog logs 24,000 abuse complaints from religious orders in 2025."),
-    ("SWITZERLAND", "Police seek help naming a climber frozen in a glacier for 70 years."),
-    ("FINLAND", "Youth unemployment hits 24.4%, among Europe's highest."),
+    ("VATICAN", "Watchdog logs 24,000 abuse complaints from religious orders."),
+    ("SWITZERLAND", "Police seek help naming a climber frozen in ice for 70 years."),
+    ("AUSTRALIA", "Sydney hits 41\u00b0C, the hottest December day since 2019; fire bans."),
     ("CANADA", "Carney concedes Canada will miss its emissions target."),
     ("WASHINGTON", "Trump and Jeffries talk as a shutdown looms after the midterms."),
     ("MEXICO", "An El Nino storm floods Tijuana, closing streets under mud."),
     ("GUATEMALA", "Two royal Maya tombs, AD 300 to 400, found at La Honradez."),
     ("HAITI", "State university hospital reopens, two years after gangs shut it."),
     ("ARGENTINA", "Money-laundering inquiry opened into the referees' chief."),
-    ("NIGERIA", "NLC and JOHESU strike deadline expires today over the N70,000 allowance."),
+    ("NIGERIA", "NLC and JOHESU strike deadline expires today over a N70,000 floor."),
     ("SOUTH AFRICA", "Ramaphosa orders the state airline SAA into business rescue."),
-    ("HORN OF AFRICA", "UN: famine warnings flash red in Somalia, South Sudan and Sudan."),
+    ("HORN OF AFRICA", "UN: famine warnings flash red in Somalia, Sudan and S. Sudan."),
     ("EGYPT", "Cairo denies a part in Ethiopia's talks on commercial port access."),
-    ("YEMEN", "Houthi missile debris injures four in Riyadh; four attacks claimed."),
-    ("JORDAN", "Two US soldiers die in a vehicle accident, the Army says."),
-    ("INDONESIA", "The New Asia Forum opens in Bali as friendly leaders arrive."),
-    ("PHILIPPINES", "Duterte testifies in her impeachment trial; peso breaches 64."),
     ("SOUTH KOREA", "Seoul and Tokyo extend a $10bn currency swap for three years."),
-    ("AUSTRALIA", "La Caisse agrees to buy Edify Energy for $723m."),
-    ("MALAYSIA", "Police widen the SPM exam-leak inquiry and move case files online."),
-    ("CHINA", "Beijing clamps down on vulgar micro-dramas, a booming genre."),
-    ("PENTAGON", "Trump denies a report that he plans to dismiss Hegseth."),
-    ("TEXAS", "A firing-squad execution of Nidal Hasan is set for Saturday."),
-    ("SPACE", "A reported SpaceX-Tesla merger faces shareholder and regulatory hurdles."),
-    ("GOLF", "Woods returns after 867 days and shoots 77 at the Hero World Challenge."),
-    ("FOOTBALL", "Haaland reaches another milestone as Manchester City beat Leeds 2-0."),
+    ("PHILIPPINES", "Duterte testifies in her impeachment trial; the peso breaches 64."),
 ]
 
 SOURCES = ("Items reported on 4 December 2026 by Reuters, AP, AFP, BBC, The Guardian, Bloomberg, CNBC, "
@@ -524,6 +546,8 @@ REGION_OF = {
     "TEXAS": "AMERICAS", "CANADA": "AMERICAS", "MEXICO": "AMERICAS", "GUATEMALA": "AMERICAS",
     "HAITI": "AMERICAS", "ARGENTINA": "AMERICAS", "AUSTRALIA": "OCEANIA",
     "CLIMATE": "GLOBAL", "SPACE": "GLOBAL", "GOLF": "GLOBAL", "FOOTBALL": "GLOBAL",
+    "MARKETS": "GLOBAL", "EUROPE": "EUROPE", "MIDDLE EAST": "MIDDLE EAST", "AFRICA": "AFRICA",
+    "ASIA": "ASIA", "AMERICAS": "AMERICAS", "OCEANIA": "OCEANIA", "GLOBAL": "GLOBAL",
     "MIDDLE EAST - ENERGY - WAR": "MIDDLE EAST", "UKRAINE - WAR - DIPLOMACY": "EUROPE",
     "MARKETS - TECHNOLOGY": "GLOBAL",
 }
@@ -531,11 +555,15 @@ _ORDER = ["EUROPE", "MIDDLE EAST", "AFRICA", "ASIA", "AMERICAS", "OCEANIA", "GLO
 
 
 def _region(tag: str) -> str:
-    return REGION_OF[" - ".join(p.strip() for p in tag.replace("·", "-").split("-") if p.strip())]
+    """Map a place tag to its continent bucket, falling back to the first part."""
+    key = " - ".join(p.strip() for p in tag.replace("·", "-").split("-") if p.strip())
+    if key in REGION_OF:
+        return REGION_OF[key]
+    return REGION_OF[key.split(" - ")[0]]
 
 
 _tally: dict[str, int] = {}
-for _tag in [c[1] for c in CARDS] + [b[0] for b in BRIEFS] + [l["kick"] for l in LEADS]:
+for _tag in [c["place"] for c in CARDS] + [b[0] for b in BRIEFS] + [HERO["place"]]:
     _tally[_region(_tag)] = _tally.get(_region(_tag), 0) + 1
 
 
@@ -547,102 +575,152 @@ SOURCES_LIST = ("Reuters", "AP", "AFP", "BBC", "The Guardian", "Bloomberg", "CNB
                 "Al Jazeera", "Xinhua", "Yonhap", "Anadolu", "The Straits Times",
                 "Taipei Times", "The Manila Times", "Nature Health", "the WMO", "the UN")
 
-# Masthead: a solid band, then the day at display size. One dominant element.
-pen.rectangle([0, 0, SIDE, 27], fill=INK)
-text(M, 9, "THE WORLD IN ONE PAGE", "sansb", 10.5, PAPER, track=2.6)
-text(SIDE - M, 10, "FINAL EDITION  ·  COMPILED 06:00 UTC", "sansb", 8.4, PAPER,
-     anchor="ra", track=1.6)
+PILL_FILL = {"CONFIRMED": "#3f6b46", "OFFICIAL": "#1f4e68",
+             "CLAIM": "#a97f2c", "TODAY": "#6b3f7a"}
 
-text(M, 36, "Friday 4 December 2026", "serifb", 56, INK)
 
-# The paper states its size before the reader starts reading.
-_stories = len(LEADS) + len(CARDS) + len(BRIEFS)
-_dates = len({c[1] for c in CARDS} | {b[0] for b in BRIEFS})
-stack_x = SIDE - M
-text(stack_x, 40, f"{_stories} STORIES", "sansb", 22, RED, anchor="ra", track=0.6)
-text(stack_x, 68, f"{len(_REGIONS)} REGIONS  ·  NUMBERED 1 TO {_stories}",
-     "sans", 9, GREY, anchor="ra", track=0.9)
+def pill(x, y, label):
+    """A credibility tag: the reader can tell a confirmed fact from a claim."""
+    f = face("sansb", 6.4)
+    w = int(pen.textlength(label, font=f)) + 9
+    pen.rounded_rectangle([x, y, x + w, y + 10.6], radius=2.6, fill=PILL_FILL[label])
+    text(x + 4.5, y + 2.1, label, "sansb", 6.4, PAPER, track=0.45)
+    return w
 
-rule(M, 104, SIDE - M, INK, 1)
-rule(M, 108, SIDE - M, INK, 3)
-census = (f"{_stories} STORIES  ·  {_dates} DATELINES  ·  "
-          + "  ·  ".join(f"{r} {_tally[r]}" for r in _ORDER if _tally.get(r))
-          + "  ·  NUMBERED 1 TO " + str(_stories))
-text(M, 116, census, "sans", 9.2, BODY, track=0.5)
 
-# Leads: three, each with a picture and a headline a reader can see from across a room.
-lead_w = (CW - 2 * 18) // 3
-lead_y = 136
-for i, lead in enumerate(LEADS):
-    lx = M + i * (lead_w + 18)
-    scene_at(lead["scene"], lx, lead_y, lead_w, 132)
-    text(lx, lead_y + 140, f"{i + 1:02d}  " + lead["kick"], "sansb", 8, RED, track=0.9)
-    hy = lead_y + 152
-    rows = wrap(lead["head"], "serifb", 25, lead_w)
-    if len(rows) > 2:
-        raise SystemExit("lead headline too long: " + lead["head"])
-    y2 = lines(lx, hy, rows, "serifb", 25, INK, lead=27)
-    deck_rows = wrap(lead["deck"], "sans", 10.8, lead_w)
-    if len(deck_rows) > 3:
-        raise SystemExit("lead deck too long: " + lead["deck"])
-    lines(lx, y2 + 3, deck_rows, "sans", 10.8, BODY, lead=12.8)
+# Masthead: a folio strip, then the nameplate, then the day in small caps.
+pen.rectangle([0, 0, SIDE, 22], fill=INK)
+text(M, 7, "NO. 4  ·  FRIDAY 4 DECEMBER 2026  ·  ALL TIMES UTC", "sansb", 7.4, PAPER, track=1.5)
+text(SIDE - M, 7, "FINAL EDITION  ·  COMPILED 06:00 UTC", "sansb", 7.4, PAPER,
+     anchor="ra", track=1.5)
+
+text(M, 26, "THE WORLD IN ONE PAGE", "serifb", 30, INK)
+
+_stories = 1 + len(CARDS) + len(BRIEFS)
+_dates = len({c["place"] for c in CARDS} | {b[0] for b in BRIEFS})
+text(M, 60, f"{_stories} stories  ·  {len(_REGIONS)} regions  ·  numbered 01 to {_stories}"
+            "  ·  every picture story sourced and date-checked",
+     "sans", 9.2, BODY, track=0.7)
+
+# Numbers band: the half-dozen figures a reader keeps, each keyed to its story.
+text(M, 78, "THE DAY IN NUMBERS", "sansb", 8.2, INK, track=2.0)
+text(SIDE - M, 78, "EACH FIGURE CARRIES THE NUMBER OF ITS STORY",
+     "sans", 7.6, GREY, anchor="ra", track=0.85)
+pen.rectangle([M, 90, SIDE - M, 148], fill=INK)
+_cell = CW // 6
+for _i, (_big, _label, _ref) in enumerate(NUMBERS):
+    _cx = M + _i * _cell
+    _bpx = 25.0
+    while _bpx > 15 and pen.textlength(_big, font=face("serifb", _bpx)) > _cell - 46:
+        _bpx -= 0.5
+    text(_cx + 12, 94 + (25 - _bpx) * 0.6, _big, "serifb", _bpx, PAPER)
+    text(_cx + 12, 127, _label, "sansb", 6.6, "#cbbfa2", track=0.7)
+    text(_cx + _cell - 10, 130, "STORY " + _ref, "sansb", 6.2, GOLD, anchor="ra", track=0.4)
+    if _i:
+        pen.line([_cx, 96, _cx, 142], fill="#3a3f43", width=1)
+
+rule(M, 154, SIDE - M, INK, 1)
+
+# Hero: one story gets the weight, with the reasoning next to the picture.
+HX = M + 384 + 26
+HW = SIDE - M - HX
+scene_at(HERO["scene"], M, 162, 384, 160)
+text(HX, 162, "01  " + HERO["kick"], "sansb", 7.8, RED, track=0.85)
+_hrows = wrap(HERO["head"], "serifb", 29, HW)
+if len(_hrows) > 2:
+    raise SystemExit("hero headline too long: " + HERO["head"])
+_hy = lines(HX, 176, _hrows, "serifb", 29, INK, lead=31)
+_drows = wrap(HERO["deck"], "sans", 10.8, HW)
+if len(_drows) > 4:
+    raise SystemExit("hero deck too long: " + HERO["deck"])
+_dy = lines(HX, _hy + 3, _drows, "sans", 10.8, BODY, lead=12.8)
+_wrows = wrap(HERO["why"], "serifi", 9.6, HW - 88)
+text(HX, _dy + 5, "WHY IT MATTERS", "sansb", 6.8, TEAL, track=1.1)
+text(HX + 88, _dy + 4, _wrows[0], "serifi", 9.6, BODY)
+_pw = pill(HX, _dy + 21, HERO["status"])
+text(HX + _pw + 8, _dy + 21.5, HERO["src"], "sans", 7.0, GREY, track=0.4)
 
 # Section: pictures
-rule(M, 396, SIDE - M, INK, 1)
-text(M, 402, "THE DAY IN PICTURES", "sansb", 9.5, INK, track=2.0)
-text(SIDE - M, 402, "STORIES 04 TO 11", "sans", 8.2, GREY, anchor="ra", track=0.9)
+rule(M, 330, SIDE - M, INK, 1)
+text(M, 335, "THE DAY IN PICTURES", "sansb", 9.0, INK, track=2.0)
+text(SIDE - M, 335, "STORIES 02 TO 09, EACH WITH ITS REASON", "sans", 7.8, GREY,
+     anchor="ra", track=0.9)
 
-card_w = (CW - 3 * 14) // 4
-card_h_img = 72
-row1, row2 = 416, 574
-for idx, (scene, place, head, deck) in enumerate(CARDS):
-    col = idx % 4
-    row = idx // 4
-    cx = M + col * (card_w + 14)
-    cy = row1 if row == 0 else row2
-    scene_at(scene, cx, cy, card_w, card_h_img)
-    text(cx, cy + card_h_img + 4, f"{idx + 4:02d}  {place}", "sansb", 7.6, RED, track=0.7)
-    hrows = wrap(head, "serifb", 16, card_w)
+card_w = (CW - 3 * 12) // 4
+card_h_img = 74
+ROW1, ROW2 = 350, 516
+for idx, c in enumerate(CARDS):
+    cx = M + (idx % 4) * (card_w + 12)
+    cy = ROW1 if idx < 4 else ROW2
+    scene_at(c["scene"], cx, cy, card_w, card_h_img)
+    text(cx, cy + card_h_img + 4, c["num"] + "  " + c["place"], "sansb", 7.2, RED, track=0.6)
+    hrows = wrap(c["head"], "serifb", 14.5, card_w)
     if len(hrows) > 2:
-        raise SystemExit("card headline too long: " + head)
-    yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 16, INK, lead=17.4)
-    drows = wrap(deck, "sans", 10.4, card_w)
+        raise SystemExit("card headline too long: " + c["head"])
+    yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 14.5, INK, lead=16)
+    text(cx, yy + 3, "WHY", "sansb", 6.4, TEAL, track=1.0)
+    drows = wrap(c["why"], "sans", 8.2, card_w - 26)
     if len(drows) > 2:
-        raise SystemExit("card deck too long: " + deck)
-    lines(cx, yy + 2, drows, "sans", 10.4, BODY, lead=11.8)
+        raise SystemExit("card reason too long: " + c["why"])
+    lines(cx, yy + 2, drows, "sans", 8.2, BODY, lead=9.6)
+    _pw = pill(cx, cy + 148, c["status"])
+    _sx = cx + _pw + 7
+    _room = cx + card_w - _sx
+    _acc, _codes = "", [p.strip() for p in c["src"].split("·")]
+    for _code in _codes:
+        _trial = _code if not _acc else _acc + " · " + _code
+        if pen.textlength(_trial, font=face("sans", 6.4)) > _room:
+            break
+        _acc = _trial
+    if _acc:
+        text(_sx, cy + 148.6, _acc, "sans", 6.4, GREY, track=0.35)
 
 
 # Section: briefs, one numbered line each
 def brief(x, y, w, place, body, number):
-    f_tag = face("sansb", 8.8)
-    f_txt = face("sans", 10.6)
+    f_tag = face("sansb", 8.4)
+    f_txt = face("sans", 10.0)
     tag = f"{number:02d}  " + place
     tag_w = pen.textlength(tag + "   ", font=f_tag)
     if pen.textlength(body, font=f_txt) > w - tag_w:
         raise SystemExit(f"brief runs past one line: {place} {body}")
-    text(x, y, tag, "sansb", 8.8, RED, track=0.5)
-    text(x + tag_w, y - 0.6, body, "sans", 10.6, INK)
+    text(x, y, tag, "sansb", 8.4, RED, track=0.45)
+    text(x + tag_w, y - 0.6, body, "sans", 10.0, INK)
 
 
-rule(M, 726, SIDE - M, INK, 1)
-text(M, 732, "THE WORLD IN BRIEF", "sansb", 9.5, INK, track=2.0)
-text(SIDE - M, 732, "STORIES 12 TO 41, ONE LINE EACH", "sans", 8.2, GREY, anchor="ra", track=0.9)
+rule(M, 682, SIDE - M, INK, 1)
+text(M, 687, "THE WORLD IN BRIEF", "sansb", 9.0, INK, track=2.0)
+text(SIDE - M, 687, "STORIES 10 TO 29, ONE LINE EACH", "sans", 7.8, GREY,
+     anchor="ra", track=0.9)
 
-per_col = 15
+per_col = 10
 col_w = (CW - 26) // 2
-top = 750
+top = 704
 for idx, (place, body) in enumerate(BRIEFS):
     col = idx // per_col
     row = idx % per_col
     bx = M + col * (col_w + 26)
-    by = top + row * 16.4
+    by = top + row * 16.2
     if idx and idx % per_col == 0:
-        pen.line([bx - 13, top - 6, bx - 13, top + per_col * 16.4 - 12], fill=RULE, width=1)
-    brief(bx, by, col_w, place, body, number=idx + 12)
+        pen.line([bx - 13, top - 6, bx - 13, top + per_col * 16.2 - 12], fill=RULE, width=1)
+    brief(bx, by, col_w, place, body, number=idx + 10)
+
+# The negative space: what the page checked and threw out, with the reason.
+pen.rectangle([M, 868, SIDE - M, 950], outline=RED, width=1)
+text(M + 10, 874, "DATE CHECK  —  NOT TODAY, LEFT OUT:", "sansb", 8.4, RED, track=1.3)
+text(SIDE - M - 10, 874.5, "EACH CHECKED AGAINST ITS WIRE DATE", "sans", 7.2, GREY,
+     anchor="ra", track=0.7)
+pen.line([M + CW // 2, 888, M + CW // 2, 944], fill="#ddd2b8", width=1)
+for _i, (_what, _when) in enumerate(NOT_TODAY):
+    _col, _row = _i % 2, _i // 2
+    _bx = M + 12 + _col * (CW // 2)
+    _by = 892 + _row * 19
+    text(_bx, _by, _what, "sans", 9.0, BODY)
+    text(_bx + (CW // 2) - 26, _by, _when, "sansb", 8.2, RED, anchor="ra")
 
 # Footer
-rule(M, 992, SIDE - M, RULE, 1)
-text(M, 995, SOURCES, "sans", 7.2, GREY, track=0.1)
+rule(M, 986, SIDE - M, RULE, 1)
+text(M, 990, SOURCES, "sans", 7.0, GREY, track=0.1)
 
 # Audit: nothing may run off the paper or be cut short.
 overflow = [t for t in TRACKED if t[2] > SIDE - 4 or t[3] > SIDE - 2 or t[0] < 2]

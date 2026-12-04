@@ -1,10 +1,11 @@
 """Friday 4 December 2026 on one page: the runnable half of the entry.
 
 entry.png beside this file was drawn by render_page.py from reporting first
-published on 4 December 2026: three illustrated leads (Iranian strikes on
-shipping in Hormuz, Kyiv's day of mourning, bitcoin at a two-year low), eight
-picture cards, thirty regional briefs and a census line, so a reader can count
-41 stories across 30 countries and regions in one look.
+published on 4 December 2026: one lead with its picture and its reason (Kyiv's
+day of mourning), six key figures, eight picture cards each carrying a
+credibility tag and its sources, twenty one-line briefs, and a date-check box
+listing what was read and thrown out because it belonged to another day. 29
+numbered stories across seven regions, every picture story sourced.
 
 This file is what the sandbox runs. It checks that the PNG is whole and inside
 the gate's limits, then writes exactly those bytes to the output directory, so
@@ -63,6 +64,8 @@ def main() -> None:
     chunks = walk_chunks(blob)
     if not chunks or chunks[0][0] != "IHDR":
         refuse("IHDR is not the first chunk")
+    if not any(kind == "IDAT" for kind, _ in chunks):
+        refuse("there is no IDAT chunk, so there are no pixels")
     if chunks[-1][0] != "IEND":
         refuse("the file does not end at IEND")
     consumed = len(PNG_SIGNATURE) + sum(12 + length for _, length in chunks)
