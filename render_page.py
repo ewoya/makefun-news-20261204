@@ -523,8 +523,41 @@ text(M, 32, "Friday 4 December 2026", "serifb", 46, INK)
 rule(M, 86, SIDE - M, INK, 1)
 rule(M, 90, SIDE - M, INK, 3)
 
-census = ("41 STORIES  ·  30 COUNTRIES AND REGIONS  ·  WAR, DIPLOMACY, POLITICS, MONEY, ENERGY, "
-          "CLIMATE, HEALTH, SCIENCE, JUSTICE, SPORT")
+REGION_OF = {
+    "RUSSIA": "EUROPE", "UKRAINE": "EUROPE", "GERMANY": "EUROPE", "UNITED KINGDOM": "EUROPE",
+    "FRANCE": "EUROPE", "VATICAN": "EUROPE", "SWITZERLAND": "EUROPE", "FINLAND": "EUROPE",
+    "EUROPEAN UNION": "EUROPE", "PALESTINE": "MIDDLE EAST", "ISRAEL": "MIDDLE EAST",
+    "EGYPT": "MIDDLE EAST", "YEMEN": "MIDDLE EAST", "JORDAN": "MIDDLE EAST",
+    "NIGERIA": "AFRICA", "SOUTH AFRICA": "AFRICA", "HORN OF AFRICA": "AFRICA",
+    "DR CONGO - HEALTH": "AFRICA", "INDIA": "ASIA", "INDONESIA": "ASIA", "PHILIPPINES": "ASIA",
+    "SOUTH KOREA": "ASIA", "MALAYSIA": "ASIA", "CHINA": "ASIA", "CHINA - JAPAN": "ASIA",
+    "UNITED STATES": "AMERICAS", "WASHINGTON": "AMERICAS", "PENTAGON": "AMERICAS",
+    "TEXAS": "AMERICAS", "CANADA": "AMERICAS", "MEXICO": "AMERICAS", "GUATEMALA": "AMERICAS",
+    "HAITI": "AMERICAS", "ARGENTINA": "AMERICAS", "AUSTRALIA": "OCEANIA",
+    "CLIMATE": "GLOBAL", "SPACE": "GLOBAL", "GOLF": "GLOBAL", "FOOTBALL": "GLOBAL",
+    "MIDDLE EAST  ·  ENERGY  ·  WAR": "MIDDLE EAST", "UKRAINE  ·  WAR  ·  DIPLOMACY": "EUROPE",
+    "MARKETS  ·  TECHNOLOGY": "GLOBAL",
+}
+def _norm(tag: str) -> str:
+    return " - ".join(part.strip() for part in tag.replace("·", "-").split("-") if part.strip())
+
+
+REGION_OF = {_norm(k): v for k, v in REGION_OF.items()}
+
+
+def _region(tag: str) -> str:
+    return REGION_OF[_norm(tag)]
+
+
+_tally: dict[str, int] = {}
+for _tag in [c[1] for c in CARDS] + [b[0] for b in BRIEFS] + [l["kick"] for l in LEADS]:
+    _r = _region(_tag)
+    _tally[_r] = _tally.get(_r, 0) + 1
+_countries = len({c[1] for c in CARDS} | {b[0] for b in BRIEFS} | {l["kick"] for l in LEADS})
+_order = ["EUROPE", "MIDDLE EAST", "AFRICA", "ASIA", "AMERICAS", "OCEANIA", "GLOBAL"]
+_total = sum(_tally.values())
+census = (f"{_total} STORIES  ·  7 REGIONS  ·  "
+          + "  ·  ".join(f"{r} {_tally[r]}" for r in _order if _tally.get(r)))
 text(M, 96, census, "sans", 8.4, BODY, track=0.45)
 
 # Leads -------------------------------------------------------------------
@@ -533,7 +566,7 @@ lead_y = 114
 for i, lead in enumerate(LEADS):
     lx = M + i * (lead_w + 16)
     scene_at(lead["scene"], lx, lead_y, lead_w, 140)
-    text(lx, lead_y + 146, lead["kick"], "sansb", 7.4, RED, track=0.9)
+    text(lx, lead_y + 146, f"{i + 1:02d}  " + lead["kick"], "sansb", 7.4, RED, track=0.9)
     hy = lead_y + 158
     rows = wrap(lead["head"], "serifb", 21, lead_w)
     if len(rows) > 2:
@@ -559,7 +592,7 @@ for idx, (scene, place, head, deck) in enumerate(CARDS):
     cx = M + col * (card_w + 13)
     cy = row1 if row == 0 else row2
     scene_at(scene, cx, cy, card_w, card_h_img)
-    text(cx, cy + card_h_img + 4, place, "sansb", 7.2, RED, track=0.8)
+    text(cx, cy + card_h_img + 4, f"{idx + 4:02d}  {place}", "sansb", 7.2, RED, track=0.8)
     hrows = wrap(head, "serifb", 13.5, card_w)
     if len(hrows) > 2:
         raise SystemExit("card headline too long: " + head)
@@ -571,11 +604,11 @@ for idx, (scene, place, head, deck) in enumerate(CARDS):
 
 
 # Section: briefs ---------------------------------------------------------
-def brief(x, y, w, place, body, size=10.2):
+def brief(x, y, w, place, body, size=10.2, number=0):
     """Region label inline with the first line of a two-line brief."""
     f_reg = face("sansb", 8.3)
     f_txt = face("sans", size)
-    tag = place + "   "
+    tag = f"{number:02d}  " + place + "   "
     tag_w = pen.textlength(tag, font=f_reg)
     rows, row, limit = [], "", w - tag_w
     for word in body.split():
@@ -600,7 +633,7 @@ def brief(x, y, w, place, body, size=10.2):
 
 rule(M, 722, SIDE - M, INK, 1)
 text(M, 727, "THE WORLD IN BRIEF", "sansb", 9, INK, track=2.0)
-text(SIDE - M, 727, "THIRTY MORE STORIES, BY REGION AND FIELD", "sans", 8, GREY, anchor="ra", track=0.9)
+text(SIDE - M, 727, "STORIES 12 TO 41, BY REGION AND FIELD", "sans", 8, GREY, anchor="ra", track=0.9)
 
 col_w = (CW - 2 * 18) // 3
 per_col = 10
@@ -612,7 +645,7 @@ for idx, (place, body) in enumerate(BRIEFS):
     by = top + row * 24.6
     if idx and idx % per_col == 0:
         pen.line([bx - 9, top - 2, bx - 9, top + per_col * 24.6 - 10], fill=RULE, width=1)
-    brief(bx, by, col_w, place, body)
+    brief(bx, by, col_w, place, body, number=idx + 12)
 
 # Footer ------------------------------------------------------------------
 rule(M, 994, SIDE - M, RULE, 1)

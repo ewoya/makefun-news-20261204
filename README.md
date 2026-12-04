@@ -41,7 +41,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 
 ## The image
 
-`entry.png`: 1024x1024, 181,214 bytes, SHA-256
-`48f56ba5e521952bffa1f675d3087f233bb8e1756c2292eeaa75c02c336d5cc3`.
+`entry.png`: 1024x1024, 186,562 bytes, SHA-256
+`bba09b30ae6c91e21c3ed61db2ad28e409cf813e4c36d64ebe90f0bfba9bc46a`.
 
 Licensed under the MIT licence in `LICENSE`, the same file the kit's starter ships.
