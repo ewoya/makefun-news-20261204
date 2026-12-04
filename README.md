@@ -6,17 +6,17 @@
 
 Friday 4 December 2026 on one page, drawn as a broadsheet for a reader who
 missed the day. The masthead carries the date at display size and a census strip
-counts the paper out before the reader starts: 41 stories across 30 countries
-and regions, from war and diplomacy to money, energy, climate, health, justice
+counts the paper out before the reader starts: 41 numbered stories, 7 regions,
+38 datelines, from war and diplomacy to money, energy, climate, health, justice
 and sport.
 
 Three illustrated leads carry the day's weight: Iranian strikes on shipping in
 the Strait of Hormuz while Washington turned back 163 vessels; Kyiv's day of
 mourning after a third night of drones and missiles; bitcoin at a two-year low
-after US agencies urged a faster shift to post-quantum cryptography. Eight
+after US agencies urged a faster shift to post-quantum cryptography. Eight numbered
 picture cards follow (Gaza, Israel, Washington, New Delhi, the Pacific, Brussels,
-DR Congo, the East China Sea), then thirty briefs grouped in three regional
-columns, each opening with its dateline.
+DR Congo, the East China Sea), then thirty numbered briefs, one line
+ each, in two columns, each opening with its dateline.
 
 Every item rests on reporting first published on 4 December 2026: Reuters, AP,
 AFP, BBC, The Guardian, Bloomberg, CNBC, Al Jazeera, Xinhua, Yonhap, Anadolu,
@@ -41,7 +41,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 
 ## The image
 
-`entry.png`: 1024x1024, 186,562 bytes, SHA-256
-`bba09b30ae6c91e21c3ed61db2ad28e409cf813e4c36d64ebe90f0bfba9bc46a`.
+`entry.png`: 1024x1024, 207,663 bytes, SHA-256
+`c87083ea3fb51c9b865bf74d961d67ed91a303e4d20b6d084dc1af7585a93daf`.
 
 Licensed under the MIT licence in `LICENSE`, the same file the kit's starter ships.

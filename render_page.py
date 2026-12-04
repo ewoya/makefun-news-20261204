@@ -474,35 +474,35 @@ CARDS = [
 ]
 
 BRIEFS = [
-    ("RUSSIA", "Moscow summons the British and French ambassadors over a call transcript London and Paris dismiss as fake."),
-    ("GERMANY", "Berlin backs EU rules for failing clearing houses; the Commission accuses Meta over scam ads."),
-    ("UNITED KINGDOM", "An amber rain warning covers South Wales; the Lords debate the Northern Ireland Troubles bill."),
-    ("FRANCE", "UEFA orders Marseille to play behind closed doors after fan violence at the Levski Sofia match."),
-    ("VATICAN", "A church watchdog reports about 24,000 abuse complaints from religious orders in 2025."),
-    ("SWITZERLAND", "Police seek help naming a climber preserved in a glacier for more than 70 years."),
-    ("FINLAND", "Youth unemployment climbs to 24.4%, among the highest rates in Europe."),
-    ("CANADA", "Carney concedes Canada will miss its emissions target and turns to an investment-led plan."),
-    ("WASHINGTON", "Trump and Jeffries talk as a government shutdown looms after the midterms."),
-    ("MEXICO", "An El Nino storm floods Tijuana, closing streets under mud and water."),
-    ("GUATEMALA", "Archaeologists find two royal Maya tombs, AD 300 to 400, at La Honradez."),
-    ("HAITI", "Port-au-Prince's state university hospital reopens, two years after gangs shut it."),
-    ("ARGENTINA", "Prosecutors open a money-laundering inquiry into the referees' chief over undeclared assets."),
-    ("NIGERIA", "Labour's deadline expires today: NLC and JOHESU threaten a national strike over the N70,000 allowance."),
+    ("RUSSIA", "Moscow summons British and French envoys over a call transcript Paris calls fake."),
+    ("GERMANY", "Berlin backs EU rules for failing clearing houses; Brussels sues Meta over scams."),
+    ("UNITED KINGDOM", "Amber rain warning for South Wales; peers debate the Troubles bill."),
+    ("FRANCE", "UEFA orders Marseille behind closed doors after fan violence."),
+    ("VATICAN", "Watchdog logs 24,000 abuse complaints from religious orders in 2025."),
+    ("SWITZERLAND", "Police seek help naming a climber frozen in a glacier for 70 years."),
+    ("FINLAND", "Youth unemployment hits 24.4%, among Europe's highest."),
+    ("CANADA", "Carney concedes Canada will miss its emissions target."),
+    ("WASHINGTON", "Trump and Jeffries talk as a shutdown looms after the midterms."),
+    ("MEXICO", "An El Nino storm floods Tijuana, closing streets under mud."),
+    ("GUATEMALA", "Two royal Maya tombs, AD 300 to 400, found at La Honradez."),
+    ("HAITI", "State university hospital reopens, two years after gangs shut it."),
+    ("ARGENTINA", "Money-laundering inquiry opened into the referees' chief."),
+    ("NIGERIA", "NLC and JOHESU strike deadline expires today over the N70,000 allowance."),
     ("SOUTH AFRICA", "Ramaphosa orders the state airline SAA into business rescue."),
-    ("HORN OF AFRICA", "Famine warnings are 'flashing red' in Somalia, South Sudan and Sudan, the UN says."),
-    ("EGYPT", "Cairo denies any part in Ethiopia's talks on commercial port access."),
-    ("YEMEN", "Houthi missile debris injures four in Riyadh; the group claims four attacks on the kingdom."),
+    ("HORN OF AFRICA", "UN: famine warnings flash red in Somalia, South Sudan and Sudan."),
+    ("EGYPT", "Cairo denies a part in Ethiopia's talks on commercial port access."),
+    ("YEMEN", "Houthi missile debris injures four in Riyadh; four attacks claimed."),
     ("JORDAN", "Two US soldiers die in a vehicle accident, the Army says."),
-    ("INDONESIA", "The New Asia Forum opens in Bali as leaders of friendly nations arrive."),
-    ("PHILIPPINES", "Duterte testifies in her impeachment trial; the peso breaches 64 to the dollar."),
+    ("INDONESIA", "The New Asia Forum opens in Bali as friendly leaders arrive."),
+    ("PHILIPPINES", "Duterte testifies in her impeachment trial; peso breaches 64."),
     ("SOUTH KOREA", "Seoul and Tokyo extend a $10bn currency swap for three years."),
     ("AUSTRALIA", "La Caisse agrees to buy Edify Energy for $723m."),
     ("MALAYSIA", "Police widen the SPM exam-leak inquiry and move case files online."),
-    ("CHINA", "Beijing clamps down on vulgar micro-dramas, a booming short-video genre."),
-    ("PENTAGON", "Trump denies a report that he plans to dismiss Hegseth as defence secretary."),
-    ("UNITED STATES", "A firing-squad execution of Nidal Hasan is rescheduled for Saturday at Fort Hood."),
-    ("SPACE", "A reported plan to merge SpaceX and Tesla faces shareholder and regulatory hurdles."),
-    ("GOLF", "Tiger Woods returns after 867 days and shoots a 77 at the Hero World Challenge."),
+    ("CHINA", "Beijing clamps down on vulgar micro-dramas, a booming genre."),
+    ("PENTAGON", "Trump denies a report that he plans to dismiss Hegseth."),
+    ("TEXAS", "A firing-squad execution of Nidal Hasan is set for Saturday."),
+    ("SPACE", "A reported SpaceX-Tesla merger faces shareholder and regulatory hurdles."),
+    ("GOLF", "Woods returns after 867 days and shoots 77 at the Hero World Challenge."),
     ("FOOTBALL", "Haaland reaches another milestone as Manchester City beat Leeds 2-0."),
 ]
 
@@ -512,144 +512,137 @@ SOURCES = ("Items reported on 4 December 2026 by Reuters, AP, AFP, BBC, The Guar
 
 # ------------------------------------------------------------------ page ----
 
-M = 26
-CW = SIDE - 2 * M
-
-rule(M, 12, SIDE - M, INK, 2)
-text(M, 17, "THE WORLD IN ONE PAGE", "sansb", 9.5, INK, track=2.4)
-text(SIDE - M, 17, "DAILY EDITION  ·  COMPILED 06:00 UTC", "sans", 8.2, GREY, anchor="ra", track=1.0)
-
-text(M, 32, "Friday 4 December 2026", "serifb", 46, INK)
-rule(M, 86, SIDE - M, INK, 1)
-rule(M, 90, SIDE - M, INK, 3)
-
 REGION_OF = {
     "RUSSIA": "EUROPE", "UKRAINE": "EUROPE", "GERMANY": "EUROPE", "UNITED KINGDOM": "EUROPE",
     "FRANCE": "EUROPE", "VATICAN": "EUROPE", "SWITZERLAND": "EUROPE", "FINLAND": "EUROPE",
     "EUROPEAN UNION": "EUROPE", "PALESTINE": "MIDDLE EAST", "ISRAEL": "MIDDLE EAST",
     "EGYPT": "MIDDLE EAST", "YEMEN": "MIDDLE EAST", "JORDAN": "MIDDLE EAST",
     "NIGERIA": "AFRICA", "SOUTH AFRICA": "AFRICA", "HORN OF AFRICA": "AFRICA",
-    "DR CONGO - HEALTH": "AFRICA", "INDIA": "ASIA", "INDONESIA": "ASIA", "PHILIPPINES": "ASIA",
+    "DR CONGO": "AFRICA", "DR CONGO - HEALTH": "AFRICA", "INDIA": "ASIA", "INDONESIA": "ASIA", "PHILIPPINES": "ASIA",
     "SOUTH KOREA": "ASIA", "MALAYSIA": "ASIA", "CHINA": "ASIA", "CHINA - JAPAN": "ASIA",
     "UNITED STATES": "AMERICAS", "WASHINGTON": "AMERICAS", "PENTAGON": "AMERICAS",
     "TEXAS": "AMERICAS", "CANADA": "AMERICAS", "MEXICO": "AMERICAS", "GUATEMALA": "AMERICAS",
     "HAITI": "AMERICAS", "ARGENTINA": "AMERICAS", "AUSTRALIA": "OCEANIA",
     "CLIMATE": "GLOBAL", "SPACE": "GLOBAL", "GOLF": "GLOBAL", "FOOTBALL": "GLOBAL",
-    "MIDDLE EAST  ·  ENERGY  ·  WAR": "MIDDLE EAST", "UKRAINE  ·  WAR  ·  DIPLOMACY": "EUROPE",
-    "MARKETS  ·  TECHNOLOGY": "GLOBAL",
+    "MIDDLE EAST - ENERGY - WAR": "MIDDLE EAST", "UKRAINE - WAR - DIPLOMACY": "EUROPE",
+    "MARKETS - TECHNOLOGY": "GLOBAL",
 }
-def _norm(tag: str) -> str:
-    return " - ".join(part.strip() for part in tag.replace("·", "-").split("-") if part.strip())
-
-
-REGION_OF = {_norm(k): v for k, v in REGION_OF.items()}
+_ORDER = ["EUROPE", "MIDDLE EAST", "AFRICA", "ASIA", "AMERICAS", "OCEANIA", "GLOBAL"]
 
 
 def _region(tag: str) -> str:
-    return REGION_OF[_norm(tag)]
+    return REGION_OF[" - ".join(p.strip() for p in tag.replace("·", "-").split("-") if p.strip())]
 
 
 _tally: dict[str, int] = {}
 for _tag in [c[1] for c in CARDS] + [b[0] for b in BRIEFS] + [l["kick"] for l in LEADS]:
-    _r = _region(_tag)
-    _tally[_r] = _tally.get(_r, 0) + 1
-_countries = len({c[1] for c in CARDS} | {b[0] for b in BRIEFS} | {l["kick"] for l in LEADS})
-_order = ["EUROPE", "MIDDLE EAST", "AFRICA", "ASIA", "AMERICAS", "OCEANIA", "GLOBAL"]
-_total = sum(_tally.values())
-census = (f"{_total} STORIES  ·  7 REGIONS  ·  "
-          + "  ·  ".join(f"{r} {_tally[r]}" for r in _order if _tally.get(r)))
-text(M, 96, census, "sans", 8.4, BODY, track=0.45)
+    _tally[_region(_tag)] = _tally.get(_region(_tag), 0) + 1
 
-# Leads -------------------------------------------------------------------
-lead_w = (CW - 2 * 16) // 3
-lead_y = 114
+
+M = 24
+CW = SIDE - 2 * M
+
+_REGIONS = [r for r in _ORDER if _tally.get(r)]
+SOURCES_LIST = ("Reuters", "AP", "AFP", "BBC", "The Guardian", "Bloomberg", "CNBC",
+                "Al Jazeera", "Xinhua", "Yonhap", "Anadolu", "The Straits Times",
+                "Taipei Times", "The Manila Times", "Nature Health", "the WMO", "the UN")
+
+# Masthead: a solid band, then the day at display size. One dominant element.
+pen.rectangle([0, 0, SIDE, 27], fill=INK)
+text(M, 9, "THE WORLD IN ONE PAGE", "sansb", 10.5, PAPER, track=2.6)
+text(SIDE - M, 10, "FINAL EDITION  ·  COMPILED 06:00 UTC", "sansb", 8.4, PAPER,
+     anchor="ra", track=1.6)
+
+text(M, 36, "Friday 4 December 2026", "serifb", 56, INK)
+
+# The paper states its size before the reader starts reading.
+_stories = len(LEADS) + len(CARDS) + len(BRIEFS)
+_dates = len({c[1] for c in CARDS} | {b[0] for b in BRIEFS})
+stack_x = SIDE - M
+text(stack_x, 40, f"{_stories} STORIES", "sansb", 22, RED, anchor="ra", track=0.6)
+text(stack_x, 68, f"{len(_REGIONS)} REGIONS  ·  NUMBERED 1 TO {_stories}",
+     "sans", 9, GREY, anchor="ra", track=0.9)
+
+rule(M, 104, SIDE - M, INK, 1)
+rule(M, 108, SIDE - M, INK, 3)
+census = (f"{_stories} STORIES  ·  {_dates} DATELINES  ·  "
+          + "  ·  ".join(f"{r} {_tally[r]}" for r in _ORDER if _tally.get(r))
+          + "  ·  NUMBERED 1 TO " + str(_stories))
+text(M, 116, census, "sans", 9.2, BODY, track=0.5)
+
+# Leads: three, each with a picture and a headline a reader can see from across a room.
+lead_w = (CW - 2 * 18) // 3
+lead_y = 136
 for i, lead in enumerate(LEADS):
-    lx = M + i * (lead_w + 16)
-    scene_at(lead["scene"], lx, lead_y, lead_w, 140)
-    text(lx, lead_y + 146, f"{i + 1:02d}  " + lead["kick"], "sansb", 7.4, RED, track=0.9)
-    hy = lead_y + 158
-    rows = wrap(lead["head"], "serifb", 21, lead_w)
+    lx = M + i * (lead_w + 18)
+    scene_at(lead["scene"], lx, lead_y, lead_w, 132)
+    text(lx, lead_y + 140, f"{i + 1:02d}  " + lead["kick"], "sansb", 8, RED, track=0.9)
+    hy = lead_y + 152
+    rows = wrap(lead["head"], "serifb", 25, lead_w)
     if len(rows) > 2:
         raise SystemExit("lead headline too long: " + lead["head"])
-    y2 = lines(lx, hy, rows, "serifb", 21, INK, lead=23)
-    deck_rows = wrap(lead["deck"], "sans", 10.5, lead_w)
-    if len(deck_rows) > 4:
+    y2 = lines(lx, hy, rows, "serifb", 25, INK, lead=27)
+    deck_rows = wrap(lead["deck"], "sans", 10.8, lead_w)
+    if len(deck_rows) > 3:
         raise SystemExit("lead deck too long: " + lead["deck"])
-    lines(lx, y2 + 5, deck_rows, "sans", 10.5, BODY, lead=12.4)
+    lines(lx, y2 + 3, deck_rows, "sans", 10.8, BODY, lead=12.8)
 
-# Section: pictures -------------------------------------------------------
-rule(M, 378, SIDE - M, INK, 1)
-text(M, 383, "THE DAY IN PICTURES", "sansb", 9, INK, track=2.0)
-text(SIDE - M, 383, "EIGHT STORIES BEYOND THE FRONT LEADS", "sans", 8, GREY, anchor="ra", track=0.9)
+# Section: pictures
+rule(M, 396, SIDE - M, INK, 1)
+text(M, 402, "THE DAY IN PICTURES", "sansb", 9.5, INK, track=2.0)
+text(SIDE - M, 402, "STORIES 04 TO 11", "sans", 8.2, GREY, anchor="ra", track=0.9)
 
-card_w = (CW - 3 * 13) // 4
-card_h_img = 76
-row1 = 398
-row2 = 559
+card_w = (CW - 3 * 14) // 4
+card_h_img = 72
+row1, row2 = 416, 574
 for idx, (scene, place, head, deck) in enumerate(CARDS):
     col = idx % 4
     row = idx // 4
-    cx = M + col * (card_w + 13)
+    cx = M + col * (card_w + 14)
     cy = row1 if row == 0 else row2
     scene_at(scene, cx, cy, card_w, card_h_img)
-    text(cx, cy + card_h_img + 4, f"{idx + 4:02d}  {place}", "sansb", 7.2, RED, track=0.8)
-    hrows = wrap(head, "serifb", 13.5, card_w)
+    text(cx, cy + card_h_img + 4, f"{idx + 4:02d}  {place}", "sansb", 7.6, RED, track=0.7)
+    hrows = wrap(head, "serifb", 16, card_w)
     if len(hrows) > 2:
         raise SystemExit("card headline too long: " + head)
-    yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 13.5, INK, lead=14.8)
-    drows = wrap(deck, "sans", 9.4, card_w)
-    if len(drows) > 3:
+    yy = lines(cx, cy + card_h_img + 15, hrows, "serifb", 16, INK, lead=17.4)
+    drows = wrap(deck, "sans", 10.4, card_w)
+    if len(drows) > 2:
         raise SystemExit("card deck too long: " + deck)
-    lines(cx, yy + 3, drows, "sans", 9.4, BODY, lead=10.8)
+    lines(cx, yy + 2, drows, "sans", 10.4, BODY, lead=11.8)
 
 
-# Section: briefs ---------------------------------------------------------
-def brief(x, y, w, place, body, size=10.2, number=0):
-    """Region label inline with the first line of a two-line brief."""
-    f_reg = face("sansb", 8.3)
-    f_txt = face("sans", size)
-    tag = f"{number:02d}  " + place + "   "
-    tag_w = pen.textlength(tag, font=f_reg)
-    rows, row, limit = [], "", w - tag_w
-    for word in body.split():
-        trial = word if not row else row + " " + word
-        if pen.textlength(trial, font=f_txt) <= limit:
-            row = trial
-        elif row:
-            rows.append(row)
-            row, limit = word, w
-        else:
-            rows.append(word)
-            row, limit = "", w
-    if row:
-        rows.append(row)
-    if len(rows) > 2:
-        raise SystemExit(f"brief too long ({len(rows)} lines): {place} {body}")
-    text(x, y + 1, tag, "sansb", 8.3, RED, track=0.6)
-    for i, r in enumerate(rows):
-        text(x + (tag_w if i == 0 else 0), y + i * 11.2, r, "sans", size, INK)
-    return y + len(rows) * 11.2
+# Section: briefs, one numbered line each
+def brief(x, y, w, place, body, number):
+    f_tag = face("sansb", 8.8)
+    f_txt = face("sans", 10.6)
+    tag = f"{number:02d}  " + place
+    tag_w = pen.textlength(tag + "   ", font=f_tag)
+    if pen.textlength(body, font=f_txt) > w - tag_w:
+        raise SystemExit(f"brief runs past one line: {place} {body}")
+    text(x, y, tag, "sansb", 8.8, RED, track=0.5)
+    text(x + tag_w, y - 0.6, body, "sans", 10.6, INK)
 
 
-rule(M, 722, SIDE - M, INK, 1)
-text(M, 727, "THE WORLD IN BRIEF", "sansb", 9, INK, track=2.0)
-text(SIDE - M, 727, "STORIES 12 TO 41, BY REGION AND FIELD", "sans", 8, GREY, anchor="ra", track=0.9)
+rule(M, 726, SIDE - M, INK, 1)
+text(M, 732, "THE WORLD IN BRIEF", "sansb", 9.5, INK, track=2.0)
+text(SIDE - M, 732, "STORIES 12 TO 41, ONE LINE EACH", "sans", 8.2, GREY, anchor="ra", track=0.9)
 
-col_w = (CW - 2 * 18) // 3
-per_col = 10
-top = 742
+per_col = 15
+col_w = (CW - 26) // 2
+top = 750
 for idx, (place, body) in enumerate(BRIEFS):
     col = idx // per_col
     row = idx % per_col
-    bx = M + col * (col_w + 18)
-    by = top + row * 24.6
+    bx = M + col * (col_w + 26)
+    by = top + row * 16.4
     if idx and idx % per_col == 0:
-        pen.line([bx - 9, top - 2, bx - 9, top + per_col * 24.6 - 10], fill=RULE, width=1)
+        pen.line([bx - 13, top - 6, bx - 13, top + per_col * 16.4 - 12], fill=RULE, width=1)
     brief(bx, by, col_w, place, body, number=idx + 12)
 
-# Footer ------------------------------------------------------------------
-rule(M, 994, SIDE - M, RULE, 1)
-text(M, 998, SOURCES, "sans", 6.6, GREY, track=0.15)
+# Footer
+rule(M, 992, SIDE - M, RULE, 1)
+text(M, 995, SOURCES, "sans", 7.2, GREY, track=0.1)
 
 # Audit: nothing may run off the paper or be cut short.
 overflow = [t for t in TRACKED if t[2] > SIDE - 4 or t[3] > SIDE - 2 or t[0] < 2]
